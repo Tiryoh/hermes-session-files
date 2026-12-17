@@ -10,6 +10,8 @@ Feature requests may or may not be accepted — the maintainer will decide on a 
 
 Exception: trivial fixes such as typos do not require an issue.
 
+For vulnerabilities, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
+
 ## Development Setup
 
 Use a POSIX system, prek, and a Python environment with Hermes Agent installed.
@@ -18,15 +20,22 @@ Use a POSIX system, prek, and a Python environment with Hermes Agent installed.
 git clone https://github.com/Tiryoh/hermes-session-files.git
 cd hermes-session-files
 prek install
-python3 check.py
-hermes plugins doctor --ci .
 ```
 
 ### Before Submitting a PR
 
-1. Make sure lint passes with zero warnings.
-2. Make sure tests pass.
-3. Make sure the build succeeds.
+Run these checks from the repository root in a dedicated development environment. The last command can install declared dependencies. No build step is required.
+
+```bash
+git diff --check HEAD
+python3 check.py
+hermes plugins doctor --ci .
+hermes plugins validate . --install-deps
+```
+
+`doctor` checks plugin loading and registration. `validate` also checks the manifest against registered hooks for [catalog admission](https://hermesagent.com/docs/developer-guide/plugins/catalog-submission). Report any failures already present on the base branch separately.
+
+Use the [PR template](.github/pull_request_template.md) to record commands, results, and any AI assistance. Redact private paths and session data. For AI-assisted commits, follow the [commit provenance rules](AGENTS.md#commit-provenance).
 
 ## Pull Request Guidelines
 
@@ -52,6 +61,8 @@ Contributors may be credited in the README at the maintainer's discretion.
 
 例外: タイポの修正などの軽微な修正は Issue 不要です。
 
+脆弱性は公開 Issue に投稿せず、[SECURITY.md](SECURITY.md) の手順で報告してください。
+
 ## 開発環境のセットアップ
 
 POSIX 環境で、prek と Hermes Agent をインストールした Python 環境を用意してください。
@@ -60,15 +71,22 @@ POSIX 環境で、prek と Hermes Agent をインストールした Python 環�
 git clone https://github.com/Tiryoh/hermes-session-files.git
 cd hermes-session-files
 prek install
-python3 check.py
-hermes plugins doctor --ci .
 ```
 
 ### PR を出す前に
 
-1. Lint が警告ゼロで通ること。
-2. テストが通ること。
-3. ビルドが成功すること。
+開発専用の環境で、リポジトリのルートから以下を実行してください。最後のコマンドは宣言された依存パッケージをインストールする場合があります。ビルドは不要です。
+
+```bash
+git diff --check HEAD
+python3 check.py
+hermes plugins doctor --ci .
+hermes plugins validate . --install-deps
+```
+
+`doctor` はプラグインの読み込みと登録を確認します。`validate` は[カタログ掲載要件](https://hermesagent.com/docs/developer-guide/plugins/catalog-submission)に沿って、マニフェストの宣言と実際に登録されるフックの一致も確認します。変更前から失敗している項目は、新たな失敗と区別して報告してください。
+
+[PR テンプレート](.github/pull_request_template.md) に実行コマンド、結果、AI の利用状況を記載してください。個人のパスやセッション情報は伏せてください。AI を利用したコミットには [出所の記載ルール](AGENTS.md#commit-provenance) が適用されます。
 
 ## プルリクエストのガイドライン
 
