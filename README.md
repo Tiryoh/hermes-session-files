@@ -1,8 +1,31 @@
-# hermes-session-files
+# Hermes Session Files
 
-A [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin that saves generated files referenced in final replies under `$HERMES_HOME/session-files/<session-id>/`.
+*Hermes remembers the conversation. Now it keeps the files, too.*
 
-## Install from a local checkout
+You ask Hermes to explain a login flow with an interactive diagram. A few days later, you reopen the conversation. The explanation is still there, but the diagram is gone. The chat pointed to a temporary file that has since been cleaned up.
+
+**Hermes Session Files** is a lightweight plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent). It saves generated files referenced in final replies under `$HERMES_HOME/session-files/<session-id>/` and updates the links in those replies to point to the saved copies.
+
+- Keep self-contained HTML previews and downloadable files after scratch cleanup.
+- Find files from the same session in one directory.
+- Keep earlier versions when Hermes reuses a filename.
+- No external services, API keys, or additional Python dependencies required by the plugin.
+
+## Use cases
+
+### Revisit a diagram in an old conversation
+
+Ask Hermes to explain a login flow with a self-contained HTML sequence diagram. When Hermes shares it as an inline preview, the plugin rewrites the preview path to point to the saved copy. After scratch cleanup, you can still open the HTML file locally, even if your chat client cannot render the preview.
+
+### Keep a chart and its data together
+
+Ask Hermes to summarize a benchmark and share both `latency.png` and `results.csv`. If the final reply links to both staged files, they end up in the same session directory. You can check the numbers behind the chart later without rerunning the benchmark. An unreferenced working file stays in scratch.
+
+### Compare two revisions of a report
+
+Ask Hermes for `report.pdf`, then ask it to revise the summary in the same session. If Hermes delivers the revision under the same filename, the plugin saves it as `report-2.pdf`. The first reply still points to `report.pdf`, so you can compare the two versions side by side.
+
+## Installation
 
 On Linux, run these commands in the repository root with Hermes Agent installed. Set `HERMES_HOME` to the target profile directory if not using the default profile.
 
@@ -29,7 +52,7 @@ Use a real directory for `HERMES_HOME`. If a component of the staging path is a 
 
 If a copy fails, the reply keeps the original reference for that file and includes a warning. Other files can still be saved. A temporary reference can stop working after cleanup. Only regular files with one hard link are eligible. The destination filesystem must support hard links for atomic publication without overwriting existing files.
 
-## Limits
+## Privacy and limitations
 
 - Tested on Linux with Hermes Agent 1.0.4 and Python 3.14. A minimum supported Hermes version has not been established. Windows is not supported.
 
@@ -39,4 +62,8 @@ If a copy fails, the reply keeps the original reference for that file and includ
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and [LICENSE](LICENSE) for the MIT license.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions and checks.
+
+## License
+
+[MIT](LICENSE)
